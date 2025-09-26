@@ -8,6 +8,8 @@ import com.springorm.entities.Login;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Scanner;
 
 import org.springframework.context.ApplicationContext;
@@ -72,21 +74,72 @@ public class App {
 
 				case 2:
 //					display all logins
+					List<Login> allLogins = loginDao.getAllLogins();
+					Iterator<Login> iterator = allLogins.iterator();
+					while (iterator.hasNext()) {
+						Login loginAll = iterator.next();
+						System.out.println("-----------------------------------");
+						System.out.println("SrNo : " + loginAll.getSrno());
+						System.out.println("Name : " + loginAll.getName());
+						System.out.println("Username : " + loginAll.getUsername());
+						System.out.println("Password : " + loginAll.getPassword());
+						System.out.println("User-type : " + loginAll.getUserType());
+						System.out.println("-----------------------------------");
+
+					}
 					break;
 
 				case 3:
 //					read a single login
+					System.out.println("Enter Sr. No. for searching the Login");
+					int srnoForSingle = Integer.parseInt(br.readLine());
+					Login loginSingle = loginDao.getLogin(srnoForSingle);
+					System.out.println("-----------------------------------");
+					System.out.println("Srno : " + loginSingle.getSrno());
+					System.out.println("Name : " + loginSingle.getName());
+					System.out.println("Username : " + loginSingle.getUsername());
+					System.out.println("Password : " + loginSingle.getPassword());
+					System.out.println("User-type : " + loginSingle.getUserType());
+					System.out.println("-----------------------------------");
 					break;
 
 				case 4:
 //					delete a login
+					System.out.println("Enter Sr. No. for deleting the Login");
+					int srnoForDelete = Integer.parseInt(br.readLine());
+					loginDao.delete(srnoForDelete);
+					System.out.println("Record Deleted Successfully");
 					break;
 
 				case 5:
 //					update an existing login
+					System.out.println("-----------------------------------");
+
+					Login loginUpdate = new Login();
+					System.out.println("Enter Sr. No. : ");
+					int srnoForUpdate = Integer.parseInt(br.readLine());
+					System.out.println("Enter Name : ");
+					String nameForUpdate = br.readLine();
+					System.out.println("Enter Username : ");
+					String usernameForUpdate = br.readLine();
+					System.out.println("Enter Password : ");
+					String passForUpdate = br.readLine();
+					System.out.println("Enter User-type : ");
+					String userTypeForUpdate = br.readLine();
+
+					loginUpdate.setSrno(srnoForUpdate);
+					loginUpdate.setName(nameForUpdate);
+					loginUpdate.setUsername(usernameForUpdate);
+					loginUpdate.setPassword(passForUpdate);
+					loginUpdate.setUserType(userTypeForUpdate);
+
+					loginDao.update(loginUpdate);
+					System.out.println("Updated record successfully " + srnoForUpdate);
+					System.out.println("-----------------------------------");
 					break;
 
 				case 6:
+					System.err.println("Thank you for using my Hibernate App!");
 					flag = false;
 					break;
 
